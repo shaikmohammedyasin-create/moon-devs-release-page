@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@import "../styles/fonts.css";
+
+:root {
+  --bg: #08080a;
+  --surface: #111114;
+  --ink: #f5f5f7;
+  --ink-muted: #8e8e93;
+  --rule: rgba(255, 255, 255, 0.09);
+  --hover-surface: rgba(255, 255, 255, 0.05);
+  --font-display: "Stack Sans Headline", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Stack Sans Text", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@theme inline {
+  --color-obsidian: #08080a;
+  --color-surface: #111114;
+  --color-ink: #f5f5f7;
+  --color-muted: #8e8e93;
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  min-height: 100svh;
+}
+
+/* Visible accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Subtle 35mm film grain overlay */
+.cinema-grain {
+  position: fixed;
+  inset: -10%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature template effect: film still masked through the massive display title letters */
+.hero-title-mask {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  color: transparent;
+  background-color: var(--ink);
+  background-image: linear-gradient(115deg, rgba(245, 245, 247, 0.28) 0%, rgba(245, 245, 247, 0.1) 45%, rgba(245, 245, 247, 0.58) 100%), var(--hero-still);
+  background-size: cover;
+  background-position: 50% 44%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: grayscale(100%) contrast(1.24) brightness(1.22);
+  will-change: background-position;
+}
+
+.hero-title-stroke {
+  -webkit-text-stroke: 1px rgba(245, 245, 247, 0.42);
+}
+
+@keyframes hero-film-drift {
+  0% {
+    background-position: 46% 42%;
+  }
+  100% {
+    background-position: 56% 48%;
+  }
+}
+
+@keyframes micro-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title-mask {
+    animation: hero-film-drift 14s ease-in-out infinite alternate;
+  }
+
+  .animate-micro-bar-1 {
+    animation: micro-bar 0.85s ease-in-out infinite;
+  }
+  .animate-micro-bar-2 {
+    animation: micro-bar 0.65s ease-in-out 0.15s infinite;
+  }
+  .animate-micro-bar-3 {
+    animation: micro-bar 0.95s ease-in-out 0.3s infinite;
+  }
+}
+
+/* Custom minimal monochrome range slider for volume */
+input[type="range"].cinema-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].cinema-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+input[type="range"].cinema-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #f5f5f7;
+  margin-top: -4.5px;
+  border: none;
+}
+
+input[type="range"].cinema-range::-moz-range-track {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+input[type="range"].cinema-range::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #f5f5f7;
+  border: none;
+}
+
+/* Utility for safe area insets on mobile */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
