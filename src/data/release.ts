@@ -127,7 +127,7 @@ export const RELEASE: ReleaseData = {
     'On a tidally locked lunar relay station, a maintenance engineer discovers the station’s decaying radio echoes are transmitting memories from a crew that hasn’t launched yet.',
   shortDescription:
     'NOCTURNE-09 is a 07:42 monochrome AI sci-fi short film and original synthesized score by The Moon Devs. Built for headphones and dark rooms.',
-  canonicalUrl: 'https://themoondevs.studio/releases/nocturne-09',
+  canonicalUrl: 'https://nextjs-flame-sigma-y1i8zugvge.vercel.app',
   heroImage: {
     src: '/images/hero-lunar-relay.jpg',
     alt: 'A solitary lunar relay antenna dish towering over jagged monochrome craters in deep space',

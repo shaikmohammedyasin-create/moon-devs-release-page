@@ -2,7 +2,8 @@
 
 A static, production-ready single release page for **The Moon Devs** (AI film & original sound studio), built with Next.js 16, React 19, TypeScript, and Tailwind CSS v4.
 
-> **Live Demo:** _Add your deployed Vercel or GitHub Pages URL here._
+> **Live Demo:** https://nextjs-flame-sigma-y1i8zugvge.vercel.app  
+> **GitHub Repo:** https://github.com/shaikmohammedyasin-create/moon-devs-release-page
 
 ## Studio Features
 
