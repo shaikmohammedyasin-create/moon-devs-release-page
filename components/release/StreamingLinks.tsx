@@ -4,9 +4,10 @@ import { RELEASE } from '@/src/data/release';
 
 interface StreamingLinksProps {
   onCopyLink: () => void;
+  onNotify: (message: string) => void;
 }
 
-export default function StreamingLinks({ onCopyLink }: StreamingLinksProps) {
+export default function StreamingLinks({ onCopyLink, onNotify }: StreamingLinksProps) {
   return (
     <section
       aria-label="Streaming and smart links"
@@ -35,30 +36,62 @@ export default function StreamingLinks({ onCopyLink }: StreamingLinksProps) {
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {RELEASE.streamingLinks.map((link) => (
-            <a
-              key={link.id}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex min-h-[82px] flex-col justify-between rounded-[6px] border border-white/[0.09] bg-[#111114]/60 p-4 transition-colors hover:border-white/25 hover:bg-white/[0.05]"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-display text-[17px] font-medium text-[#F5F5F7]">
-                  {link.name}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-xs text-[#8E8E93] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F5F5F7]"
+          {RELEASE.streamingLinks.map((link) => {
+            const hasLiveUrl = Boolean(link.href && link.href.trim().length > 0);
+            const cardClasses =
+              'group flex min-h-[86px] flex-col justify-between rounded-[6px] border border-white/[0.09] bg-[#111114]/60 p-4 text-left transition-colors hover:border-white/25 hover:bg-white/[0.05] cursor-pointer';
+
+            if (hasLiveUrl) {
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cardClasses}
                 >
-                  ↗
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-display text-[17px] font-medium text-[#F5F5F7]">
+                      {link.name}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-xs text-[#8E8E93] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F5F5F7]"
+                    >
+                      ↗
+                    </span>
+                  </div>
+                  <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8E8E93]">
+                    {link.meta}
+                  </span>
+                </a>
+              );
+            }
+
+            return (
+              <button
+                key={link.id}
+                type="button"
+                onClick={() =>
+                  onNotify(`${link.name} link drops ${RELEASE.releaseMonthYear} — demo release page`)
+                }
+                aria-label={`${link.name} — coming soon (${RELEASE.releaseMonthYear})`}
+                className={cardClasses}
+              >
+                <div className="flex items-center justify-between gap-2 w-full">
+                  <span className="font-display text-[17px] font-medium text-[#F5F5F7]">
+                    {link.name}
+                  </span>
+                  <span className="rounded-full border border-white/15 bg-white/[0.03] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#8E8E93] group-hover:border-white/30 group-hover:text-[#F5F5F7] transition-colors">
+                    Soon
+                  </span>
+                </div>
+                <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8E8E93]">
+                  {link.meta}
                 </span>
-              </div>
-              <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8E8E93]">
-                {link.meta}
-              </span>
-            </a>
-          ))}
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

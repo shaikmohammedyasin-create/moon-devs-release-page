@@ -6,7 +6,7 @@ export default function CreditsSection() {
   return (
     <section
       id="credits"
-      className="border-b border-white/[0.09] py-16 md:py-24"
+      className="scroll-mt-16 border-b border-white/[0.09] py-16 md:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         {/* Credits Ledger */}

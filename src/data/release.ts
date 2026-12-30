@@ -41,7 +41,8 @@ export interface StreamingLink {
   id: string;
   name: string;
   meta: string;
-  href: string;
+  /** Leave empty to display a tasteful Coming Soon state; paste a live release URL to activate directly. */
+  href?: string;
 }
 
 export interface CreditItem {
@@ -254,31 +255,31 @@ export const RELEASE: ReleaseData = {
       id: 'spotify',
       name: 'Spotify',
       meta: 'Original Score EP',
-      href: 'https://open.spotify.com',
+      href: '',
     },
     {
       id: 'apple-music',
       name: 'Apple Music',
       meta: 'Spatial Audio',
-      href: 'https://music.apple.com',
+      href: '',
     },
     {
       id: 'youtube',
       name: 'YouTube',
       meta: '4K Anamorphic Cut',
-      href: 'https://www.youtube.com',
+      href: '',
     },
     {
       id: 'soundcloud',
       name: 'SoundCloud',
       meta: 'Stems & Radio Edit',
-      href: 'https://soundcloud.com',
+      href: '',
     },
     {
       id: 'letterboxd',
       name: 'Letterboxd',
       meta: 'Log & Review',
-      href: 'https://letterboxd.com',
+      href: '',
     },
   ],
   credits: [
@@ -339,7 +340,7 @@ export const RELEASE: ReleaseData = {
   ],
   pressContact: {
     email: 'press@themoondevs.studio',
-    pressNote: 'High-resolution monochrome stills, cue sheet, and festival screener available on request.',
+    pressNote: 'High-resolution monochrome stills, cue sheet, and private screener available on request.',
   },
   footer: {
     baseTemplateName: '8bsite/film-festival-website-template',

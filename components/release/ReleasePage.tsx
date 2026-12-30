@@ -126,7 +126,7 @@ export default function ReleasePage() {
 
         <ScorePlayer player={player} sectionRef={scoreSectionRef} />
 
-        <StreamingLinks onCopyLink={handleCopyLink} />
+        <StreamingLinks onCopyLink={handleCopyLink} onNotify={showToast} />
 
         <CreditsSection />
       </main>
